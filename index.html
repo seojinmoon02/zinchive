@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Portfolio °</a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="index.html">Index</a>
+      <a href="fastturtle12@snu.ac.kr">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">zinchive</h1>
+      <p>...</p>
+    </section>
+
+    <section class="work-toolbar" aria-label="Project category filters">
+      <p class="count"><span id="project-count">7</span> Projects</p>
+      <div class="filter-controls">
+        <div class="sort-controls" aria-label="Sort projects by year">
+          <button class="sort-btn is-active" type="button" data-sort="desc" aria-label="Sort by newest first">Year ↓</button>
+          <button class="sort-btn" type="button" data-sort="asc" aria-label="Sort by oldest first">Year ↑</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Categories">
+        <button class="tab is-active" type="button" data-filter="all">All</button>
+        <button class="tab" type="button" data-filter="제품">제품</button>
+        <button class="tab" type="button" data-filter="그래픽">그래픽</button>
+        <button class="tab" type="button" data-filter="타이포그래피">타이포그래피</button>
+        <button class="tab" type="button" data-filter="편집디자인">편집디자인</button>
+        <button class="tab" type="button" data-filter="일러스트레이션">일러스트레이션</button>
+        <button class="tab" type="button" data-filter="앱/웹">앱/웹</button>
+        <button class="tab" type="button" data-filter="브랜딩">브랜딩</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-grid" id="project-grid" aria-label="Project list"></section>
+  </main>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
