@@ -24,19 +24,35 @@
     <section class="work-toolbar" aria-label="Project category filters">
       <p class="count"><span id="project-count">7</span> Projects</p>
       <div class="filter-controls">
-        <div class="sort-controls" aria-label="Sort projects by year">
+        <div class="sort-controls" aria-label="Sort projects">
           <button class="sort-btn is-active" type="button" data-sort="desc" aria-label="Sort by newest first">Year ↓</button>
           <button class="sort-btn" type="button" data-sort="asc" aria-label="Sort by oldest first">Year ↑</button>
+          <button class="sort-btn" type="button" data-alpha-sort="asc" aria-label="Sort alphabetically from A to Z">A–Z</button>
+          <button class="sort-btn" type="button" data-alpha-sort="desc" aria-label="Sort alphabetically from Z to A">Z–A</button>
         </div>
         <div class="tabs" role="tablist" aria-label="Categories">
-        <button class="tab is-active" type="button" data-filter="all">All</button>
-        <button class="tab" type="button" data-filter="제품">제품</button>
-        <button class="tab" type="button" data-filter="그래픽">그래픽</button>
-        <button class="tab" type="button" data-filter="타이포그래피">타이포그래피</button>
-        <button class="tab" type="button" data-filter="편집디자인">편집디자인</button>
-        <button class="tab" type="button" data-filter="일러스트레이션">일러스트레이션</button>
-        <button class="tab" type="button" data-filter="앱/웹">앱/웹</button>
-        <button class="tab" type="button" data-filter="브랜딩">브랜딩</button>
+        <button class="tab is-active" type="button" data-category-filter="all" aria-pressed="true">All</button>
+        <button class="tab" type="button" data-category-filter="제품 디자인">제품 디자인</button>
+        <button class="tab" type="button" data-category-filter="캠핑·아웃도어">캠핑·아웃도어</button>
+        <button class="tab" type="button" data-category-filter="생활가전">생활가전</button>
+        <button class="tab" type="button" data-category-filter="게임·플레이">게임·플레이</button>
+        <button class="tab" type="button" data-category-filter="공간·웨이파인딩">공간·웨이파인딩</button>
+        <button class="tab" type="button" data-category-filter="그래픽 디자인">그래픽 디자인</button>
+        <button class="tab" type="button" data-category-filter="모션그래픽">모션그래픽</button>
+        <button class="tab" type="button" data-category-filter="타이포그래피">타이포그래피</button>
+        <button class="tab" type="button" data-category-filter="타이포 실험">타이포 실험</button>
+        <button class="tab" type="button" data-category-filter="편집 디자인">편집 디자인</button>
+        <button class="tab" type="button" data-category-filter="레시피북">레시피북</button>
+        <button class="tab" type="button" data-category-filter="아트북">아트북</button>
+        <button class="tab" type="button" data-category-filter="그림책">그림책</button>
+        <button class="tab" type="button" data-category-filter="일러스트레이션">일러스트레이션</button>
+        <button class="tab" type="button" data-category-filter="내러티브 일러스트">내러티브 일러스트</button>
+        <button class="tab" type="button" data-category-filter="앱 UX/UI">앱 UX/UI</button>
+        <button class="tab" type="button" data-category-filter="인터랙티브 웹">인터랙티브 웹</button>
+        <button class="tab" type="button" data-category-filter="정보·웨이파인딩">정보·웨이파인딩</button>
+        <button class="tab" type="button" data-category-filter="브랜딩">브랜딩</button>
+        <button class="tab" type="button" data-category-filter="공간 브랜딩">공간 브랜딩</button>
+        <button class="tab" type="button" data-category-filter="커뮤니티 플랫폼">커뮤니티 플랫폼</button>
         </div>
       </div>
     </section>
@@ -46,5 +62,91 @@
 
   <script src="js/projects.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    (() => {
+      const grid = document.querySelector('#project-grid');
+      const count = document.querySelector('#project-count');
+      const categoryButtons = [...document.querySelectorAll('[data-category-filter]')];
+      const alphaButtons = [...document.querySelectorAll('[data-alpha-sort]')];
+      let selectedCategory = 'all';
+      let alphabeticalOrder = null;
+
+      const categoriesByTitle = {
+        'Dangle': ['제품 디자인', '캠핑·아웃도어'],
+        'PERIOD': ['제품 디자인', '생활가전'],
+        'Hello,T': ['그래픽 디자인', '모션그래픽', '내러티브 일러스트'],
+        'Experiment with 꿍': ['타이포그래피', '타이포 실험'],
+        '개복치 키우기': ['편집 디자인', '레시피북', '일러스트레이션'],
+        '2012;RUMOR': ['편집 디자인', '아트북'],
+        'Marry&Tom': ['편집 디자인', '그림책', '일러스트레이션', '내러티브 일러스트'],
+        "What's in my fridge": ['앱 UX/UI'],
+        'Fidget Toype': ['인터랙티브 웹', '타이포그래피', '타이포 실험'],
+        'How can I get to N-tower?': ['인터랙티브 웹', '정보·웨이파인딩'],
+        'Walkinn Walkinn': ['제품 디자인', '게임·플레이', '공간·웨이파인딩', '정보·웨이파인딩'],
+        'WAGL': ['브랜딩', '공간 브랜딩', '커뮤니티 플랫폼']
+      };
+
+      const projectTitle = (project) => {
+        const title = project.querySelector('[data-project-title], .project-title, h1, h2, h3, h4');
+        return (title?.textContent || project.getAttribute('aria-label') || '').trim();
+      };
+
+      const filterProjects = () => {
+        if (!grid) return;
+        let visible = 0;
+        [...grid.children].forEach((project) => {
+          const matches = selectedCategory === 'all' || categoriesByTitle[projectTitle(project)]?.includes(selectedCategory);
+          project.hidden = !matches;
+          if (matches) visible += 1;
+        });
+        if (count) count.textContent = visible;
+      };
+
+      const sortProjects = () => {
+        if (!alphabeticalOrder || !grid) return;
+        const projects = [...grid.children];
+        const sortedProjects = [...projects].sort((a, b) => projectTitle(a).localeCompare(projectTitle(b), undefined, {
+          numeric: true,
+          sensitivity: 'base'
+        }) * (alphabeticalOrder === 'asc' ? 1 : -1));
+        if (sortedProjects.some((project, index) => project !== projects[index])) {
+          sortedProjects.forEach((project) => grid.append(project));
+        }
+      };
+
+      document.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-category-filter]');
+        if (!button) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        selectedCategory = button.dataset.categoryFilter;
+        categoryButtons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', active);
+        });
+        filterProjects();
+        sortProjects();
+      }, true);
+
+      alphaButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          alphabeticalOrder = button.dataset.alphaSort;
+          document.querySelectorAll('.sort-btn').forEach((item) => item.classList.remove('is-active'));
+          button.classList.add('is-active');
+          sortProjects();
+        });
+      });
+
+      document.querySelectorAll('[data-sort]').forEach((button) => {
+        button.addEventListener('click', () => { alphabeticalOrder = null; });
+      });
+
+      new MutationObserver(() => {
+        filterProjects();
+        sortProjects();
+      }).observe(grid, { childList: true });
+    })();
+  </script>
 </body>
 </html>
