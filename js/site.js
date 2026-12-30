@@ -24,7 +24,7 @@ const url=p=>'project.html?id='+p.id
 const list=[...PROJECTS].sort((a,b)=>b.year-a.year)
 const project=list.find(p=>p.id===params.get('id'))
 if(project){
- const p=project,i=list.indexOf(p),next=list[(i+1)%list.length]
+ const p=project,i=list.indexOf(p)
  document.title=p.title+' — zinchive'
  main.innerHTML=`<nav><a href="index.html#${p.id}" class="back" aria-label="포트폴리오로 돌아가기">←</a><span>${i+1} / ${list.length}</span></nav><article class="detail">
   <div class="description">
@@ -32,24 +32,86 @@ if(project){
    <p>${p.description}</p>
    <ol><li>${p.year}</li><li>${p.categories.join(' · ')}</li><li>${p.role}</li></ol>
   </div>
-  <div class="media">${art(p)}</div>
- </article><nav><a href="index.html#${p.id}" class="back" aria-label="포트폴리오로 돌아가기">←</a><a href="${url(next)}">${next.title} →</a></nav>`
- for(const video of [false,true])for(let j=1;j<=(video?p.videos:p.images);j++){
- const el=document.createElement(video?'video':'img')
- if(!video){el.loading='lazy';el.decoding='async'}
- el.controls=true;el.alt=p.title+' '+j;el.preload='metadata'
- el.onerror=()=>el.remove()
- if(!video)setImage(el,p,String(j).padStart(2,'0')+'.jpg')
- else el.src='assets/images/projects/'+p.id+'/'+(video?'video-':'')+String(j).padStart(2,'0')+(video?'.mp4':'.jpg')
- document.querySelector('.media').append(el)
- }
+  <div class="media"></div>
+ </article>`
  const gallery=main.querySelector('.media')
- const pictures=[...gallery.querySelectorAll(':scope > .art, :scope > img')]
+ const pictures=[]
+ // These numbered files duplicate the project's cover in the supplied archive.
+ const duplicate={'project-07':3,'project-11':3}
+ const coverId=driveImages[p.id+'/cover.jpg']
+ for(let j=1;j<=p.images;j++){
+  const name=String(j).padStart(2,'0')+'.jpg'
+  if(j===duplicate[p.id]||(coverId&&driveImages[p.id+'/'+name]===coverId))continue
+  const button=document.createElement('button')
+  button.className='photo'
+  const img=new Image()
+  const n=pictures.length
+  img.alt=p.title+' '+(n+1)
+  button.setAttribute('aria-label',img.alt+' 확대 보기')
+  button.setAttribute('aria-haspopup','dialog')
+  img.loading=n<2?'eager':'lazy'
+  img.decoding='async'
+  img.dataset.file=name
+  setImage(img,p,name)
+  button.append(img)
+  button.onclick=()=>{showPhoto(n);viewer.showModal()}
+  pictures.push(button)
+ }
+ for(let j=1;j<=p.videos;j++){
+  const video=document.createElement('video')
+  video.controls=true
+  video.preload='metadata'
+  video.onerror=()=>video.remove()
+  video.src=folder(p)+'video-'+String(j).padStart(2,'0')+'.mp4'
+  gallery.append(video)
+ }
+ const viewer=document.createElement('dialog')
+ viewer.id='viewer'
+ viewer.setAttribute('aria-label',p.title+' 이미지 확대 보기')
+ viewer.innerHTML=`<button class="exit" aria-label="닫기" autofocus>×</button>
+ <button class="prev" aria-label="이전 이미지">←</button>
+ <img alt="" referrerpolicy="no-referrer">
+ <button class="next" aria-label="다음 이미지">→</button>
+ <output aria-live="polite"></output>`
+ document.body.append(viewer)
+ const enlarged=viewer.querySelector('img')
+ let current=0
+ function showPhoto(n){
+  current=(n+pictures.length)%pictures.length
+  const img=pictures[current].firstElementChild
+  enlarged.alt=img.alt
+  enlarged.onerror=()=>{enlarged.onerror=null;enlarged.src=source(p,img.dataset.file).local}
+  enlarged.src=img.currentSrc||img.src
+  viewer.querySelector('output').textContent=(current+1)+' / '+pictures.length
+ }
+ viewer.querySelector('.exit').onclick=()=>viewer.close()
+ viewer.querySelector('.prev').onclick=()=>showPhoto(current-1)
+ viewer.querySelector('.next').onclick=()=>showPhoto(current+1)
+ if(pictures.length===1){
+  gallery.classList.add('single')
+  viewer.querySelectorAll('.prev,.next').forEach(b=>b.hidden=true)
+ }
+ viewer.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault()
+   showPhoto(current+(e.key==='ArrowRight'?1:-1))
+  }
+ }
+ viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+ let start
+ enlarged.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+ enlarged.ontouchend=e=>{
+  if(!start)return
+  const dx=e.changedTouches[0].clientX-start.clientX
+  const dy=e.changedTouches[0].clientY-start.clientY
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))showPhoto(current+(dx<0?1:-1))
+  start=null
+ }
  const columns=[document.createElement('div'),document.createElement('div')]
  columns.forEach(column=>column.className='photo-column')
  const mobile=matchMedia('(max-width:650px)')
  function layoutImages(){
-  if(mobile.matches){
+  if(mobile.matches||pictures.length===1){
    gallery.prepend(...pictures)
    columns.forEach(column=>column.remove())
   }else{
