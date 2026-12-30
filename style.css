@@ -35,3 +35,5 @@
  .project-page>header:before{content:"";position:absolute;inset:-24px -6vw -16px;background:#000;z-index:-1}
  .project-page .media{grid-template-columns:minmax(0,1fr)}
 }
+.project-page .media>.photo-column{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.photo-column>img{display:block;width:100%;height:auto}

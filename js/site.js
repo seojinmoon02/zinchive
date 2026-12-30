@@ -43,6 +43,22 @@ if(project){
  else el.src='assets/images/projects/'+p.id+'/'+(video?'video-':'')+String(j).padStart(2,'0')+(video?'.mp4':'.jpg')
  document.querySelector('.media').append(el)
  }
+ const gallery=main.querySelector('.media')
+ const pictures=[...gallery.querySelectorAll(':scope > .art, :scope > img')]
+ const columns=[document.createElement('div'),document.createElement('div')]
+ columns.forEach(column=>column.className='photo-column')
+ const mobile=matchMedia('(max-width:650px)')
+ function layoutImages(){
+  if(mobile.matches){
+   gallery.prepend(...pictures)
+   columns.forEach(column=>column.remove())
+  }else{
+   gallery.prepend(...columns)
+   pictures.forEach((picture,n)=>columns[n%2].append(picture))
+  }
+ }
+ layoutImages()
+ mobile.addEventListener('change',layoutImages)
 }else if(location.pathname.endsWith("archive.html")){
  const cats=['All',...new Set(PROJECTS.flatMap(p=>p.categories))]
  main.innerHTML=`<div class="hero"><h1>zinchive<svg viewBox="-50 -50 100 100" fill="#ff5424">${rays}</svg></h1><div class="meta">2022 — 2026 <br><span aria-live="polite"></span></div></div><div class="bar"><div class="filters">${cats.map(c=>'<button>'+c+'</button>').join('')}</div><select aria-label="정렬"><option>최신순 ↓</option><option>오래된순 ↑</option><option>A–Z</option><option>Z–A</option></select></div><div class="grid"></div>`
