@@ -12,22 +12,26 @@
 .project-page main,.project-page footer{width:min(70%,1160px);margin-inline:auto}
 .project-page main{padding-top:76px}
 .project-page main nav{font-size:14px}
-.project-page .detail{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4vw;margin:clamp(36px,4vw,72px) 0}
-.project-page .detail h2{font-size:clamp(36px,4.2vw,70px)}
+.project-page .detail{display:grid;align-items:start;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;margin:0}
+.project-page .description{grid-column:2;grid-row:1;position:sticky;top:80px;min-width:0}
+.description h1{margin:0;padding-bottom:clamp(24px,2.6vw,44px);border-bottom:1px solid #888;font:600 clamp(25px,2.85vw,48px)/1.03 Arial,sans-serif;letter-spacing:-.06em;overflow-wrap:anywhere;text-wrap:balance}
+.description p,.description ol{font-size:clamp(14px,1vw,16px);line-height:1.5;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.description p{margin:12px 0 24px}
+.description ol{margin:0;padding-left:1.6em;font-style:italic}
+.description li{padding-left:.25em}
+.project-page .media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1;grid-row:1;align-items:start;gap:16px}
+.project-page .media>*{margin:0;height:auto;min-width:0}
+.project-page .media video{grid-column:1/-1}
+.project-page .back{display:inline-flex;align-items:center;width:44px;min-height:44px;font:26px/1 Arial,sans-serif}
 @media(max-width:950px){
  .project-page main,.project-page footer{width:80%}
- .project-page .detail{grid-template-columns:1fr}
+ .project-page .detail{grid-template-columns:1fr;gap:32px}
+ .project-page .description,.project-page .media{grid-column:1;grid-row:auto;position:static}
+ .description h1{font-size:clamp(36px,6vw,50px)}
 }
 @media(max-width:650px){
  .project-page main,.project-page footer{width:84%}
  .project-page main{padding-top:55px}
  .project-page>header:before{content:"";position:absolute;inset:-24px -6vw -16px;background:#000;z-index:-1}
-}
-.project-page .detail small{color:inherit}
-.project-page .back{display:inline-flex;align-items:center;width:44px;min-height:44px;font:26px/1 Arial,sans-serif}
-.project-page .media{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}
-.project-page .media>*{margin:0;height:auto;min-width:0}
-.project-page .media video{grid-column:1/-1}
-@media(min-width:951px){
- .project-page .media{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .project-page .media{grid-template-columns:minmax(0,1fr)}
 }
