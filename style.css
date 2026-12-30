@@ -7,3 +7,19 @@
 .art{isolation:isolate;background:white}
 .art>*{filter:grayscale(1)}
 .art::after{content:"";position:absolute;inset:0;background:#EF4B3E;mix-blend-mode:screen;pointer-events:none}
+
+.project-page{margin:0}
+.project-page main,.project-page footer{width:min(70%,1160px);margin-inline:auto}
+.project-page main{padding-top:76px}
+.project-page main nav{font-size:14px}
+.project-page .detail{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4vw;margin:clamp(36px,4vw,72px) 0}
+.project-page .detail h2{font-size:clamp(36px,4.2vw,70px)}
+@media(max-width:950px){
+ .project-page main,.project-page footer{width:80%}
+ .project-page .detail{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .project-page main,.project-page footer{width:84%}
+ .project-page main{padding-top:55px}
+ .project-page>header:before{content:"";position:absolute;inset:-24px -6vw -16px;background:#f8f7f2;z-index:-1}
+}

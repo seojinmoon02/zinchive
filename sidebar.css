@@ -36,3 +36,12 @@ body:has(#work-index[open]) #proofs{display:block}
  #proofs figcaption{font-size:10px;flex-wrap:wrap;background:#111;padding:4px}
 }
 @media(prefers-reduced-motion:reduce){#work-index{transition:none}#proofs .art,#proofs .sample{animation:none}}
+
+body>header{
+ position:fixed;inset:26px 3.2vw auto;z-index:4;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0;border:0;font:13px Arial,sans-serif;letter-spacing:normal;
+ pointer-events:none
+}
+body>header>:is(.open-index,a){pointer-events:auto}
+@media(max-aspect-ratio:1/1){body>header{inset:24px 6vw auto}}

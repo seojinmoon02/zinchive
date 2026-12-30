@@ -26,7 +26,7 @@ const project=list.find(p=>p.id===params.get('id'))
 if(project){
  const p=project,i=list.indexOf(p),next=list[(i+1)%list.length]
  document.title=p.title+' — zinchive'
- main.innerHTML=`<nav><button class="open-index">Index</button> ${i+1} / ${list.length}</nav><article class="detail"><div><small>${p.year}　 /　 ${p.categories.join(' · ')}</small><h2>${p.title}</h2><p>${p.description}</p><small>${p.role}</small></div>${art(p)}</article><div class="media"></div><nav><button class="open-index">Index</button><a href="${url(next)}">${next.title} →</a></nav>`
+ main.innerHTML=`<nav><a href="index.html#${p.id}">← Zinchive</a><span>${i+1} / ${list.length}</span></nav><article class="detail"><div><small>${p.year}　 /　 ${p.categories.join(' · ')}</small><h2>${p.title}</h2><p>${p.description}</p><small>${p.role}</small></div>${art(p)}</article><div class="media"></div><nav><a href="index.html#${p.id}">← Zinchive</a><a href="${url(next)}">${next.title} →</a></nav>`
  for(const video of [false,true])for(let j=1;j<=(video?p.videos:p.images);j++){
  const el=document.createElement(video?'video':'img')
  if(!video){el.loading='lazy';el.decoding='async'}
