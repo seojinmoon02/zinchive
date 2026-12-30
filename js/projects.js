@@ -169,7 +169,7 @@ const PROJECTS = [
     ],
     "role": "Personal Project · 100%",
     "description": "사람이 실제로 길을 걷는 시점을 반영한 방향감각과 공간지각이 필요한 보드게임 시리즈의 서울테마.",
-    "images": 9,
+    "images": 7,
     "videos": 0,
     "preview": [
       "thumb-01.jpg",
@@ -178,7 +178,7 @@ const PROJECTS = [
   },
   {
     "id": "project-12",
-    "title": "WAGL",
+    "title": "WAGLE",
     "year": 2026,
     "categories": [
       "브랜딩"
