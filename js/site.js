@@ -6,7 +6,7 @@ function source(p,name){
  const key=p.id+'/'+name
  const thumb=name.startsWith('thumb-')
  const id=driveImages[key.replace('thumb-','')]
- const width=thumb?600:name==='cover.jpg'?1200:2200
+ const width=thumb?600:name==='cover.jpg'&&!params.has('id')?1200:2200
  const local=thumb||name==='cover.jpg'||p.id==='project-12'||key==='project-08/03.jpg'?'backup/'+key:folder(p)+name
  return {local,remote:id?'https://lh3.googleusercontent.com/d/'+id+'=w'+width:local}
 }
@@ -21,7 +21,7 @@ function art(p){
  return `<div class="art"><img alt="${p.title}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${local}'" src="${remote}"></div>`
 }
 const url=p=>'project.html?id='+p.id
-const list=[...PROJECTS].sort((a,b)=>b.year-a.year)
+const list=[...PROJECTS].sort((a,b)=>b.year-a.year || (b.priority||0)-(a.priority||0))
 const project=list.find(p=>p.id===params.get('id'))
 if(project){
  const p=project,i=list.indexOf(p)
@@ -37,11 +37,11 @@ if(project){
  const gallery=main.querySelector('.media')
  const pictures=[]
  // These numbered files duplicate the project's cover in the supplied archive.
- const duplicate={'project-07':3,'project-11':3}
+ const duplicate={'project-07':3,'project-11':3,'project-13':1}
  const coverId=driveImages[p.id+'/cover.jpg']
- for(let j=1;j<=p.images;j++){
-  const name=String(j).padStart(2,'0')+'.jpg'
-  if(j===duplicate[p.id]||(coverId&&driveImages[p.id+'/'+name]===coverId))continue
+ for(let j=0;j<=p.images;j++){
+  const name=j===0?'cover.jpg':String(j).padStart(2,'0')+'.jpg'
+  if(j>0&&(j===duplicate[p.id]||driveImages[p.id+'/'+name]===coverId&&coverId))continue
   const button=document.createElement('button')
   button.className='photo'
   const img=new Image()

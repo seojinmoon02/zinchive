@@ -1,6 +1,6 @@
 const sheet=document.querySelector('#sheet')
-const discipline=['PRODUCT','PRODUCT','GRAPHIC','TYPOGRAPHY','EDITORIAL','EDITORIAL','ILLUSTRATION','APP DESIGN','WEB DESIGN','WEB DESIGN','PRODUCT','BRANDING']
-const words=['CAVE / SHELTER','TOASTER / REDESIGN','TWO / ROBOTS','TYPE / STUDIES','FAMILY / RECIPES','SPREADING / RUMORS','SLEEP / PARALYSIS','RECIPE / FINDER','PLAYFUL / RECORDS','SEOUL / WAYFINDING','SEOUL / BOARD GAME','A PLACE / TO TALK']
+const discipline=['PRODUCT','PRODUCT','GRAPHIC','TYPOGRAPHY','EDITORIAL','EDITORIAL','ILLUSTRATION','APP DESIGN','WEB DESIGN','WEB DESIGN','PRODUCT','BRANDING','BOOK DESIGN','BRANDING']
+const words=['CAVE / SHELTER','TOASTER / REDESIGN','TWO / ROBOTS','TYPE / STUDIES','FAMILY / RECIPES','SPREADING / RUMORS','SLEEP / PARALYSIS','RECIPE / FINDER','PLAYFUL / RECORDS','SEOUL / WAYFINDING','SEOUL / BOARD GAME','A PLACE / TO TALK','OBJECTS / ATTACHMENT','DESK / NEST']
 let index=Math.max(0,list.findIndex(p=>p.id===location.hash.slice(1)))
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),stage=canvas.parentNode
 const still=stage.querySelector('img')

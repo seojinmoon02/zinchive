@@ -191,6 +191,40 @@ const PROJECTS = [
       "thumb-01.jpg",
       "thumb-02.jpg"
     ]
+  },
+  {
+    "id": "project-13",
+    "priority": 1,
+    "title": "Hi, I'm Oliver",
+    "year": 2026,
+    "categories": [
+      "북디자인"
+    ],
+    "role": "퍼스널 프로젝트 · 기여도 100%",
+    "description": "인간이 물건에게 가지는 애착을 아껴쓰기, 보존하기, 함께하기, 수집하기, 고쳐쓰기, 물려주기, 감상하기 총 7가지 태도로 나누어 각각의 태도에 따른 물건의 입장과 인간의 입장을 7권의 책과 올리버의 시선으로 탐구해봅니다.",
+    "images": 5,
+    "videos": 0,
+    "preview": [
+      "thumb-02.jpg",
+      "thumb-03.jpg"
+    ]
+  },
+  {
+    "id": "project-14",
+    "priority": 2,
+    "title": "theSETT",
+    "year": 2026,
+    "categories": [
+      "브랜딩"
+    ],
+    "role": "퍼스널 프로젝트 · 기여도 100%",
+    "description": "theSETT(더셋)은 책상에서 일하는 사람들이 자신에게 맞는 환경과 마음가짐을 만들도록 돕는 브랜드입니다. 자연의 편안함에서 영감을 받은 키트와 제품으로 각자의 리듬과 필요에 맞는 작은 ‘sett(둥지)’를 만들어나갑니다. 책상에 앉아 일하는 모든 사람이 그 시간을 조금 더 사랑할 수 있기를 바랍니다.",
+    "images": 4,
+    "videos": 0,
+    "preview": [
+      "thumb-01.jpg",
+      "thumb-02.jpg"
+    ]
   }
 ]
 const driveImages = {
@@ -268,5 +302,16 @@ const driveImages = {
   "project-07/05.jpg": "1suDcu63FB7Z7R4PhMCE_JhNt7GcO6oSD",
   "project-07/03.jpg": "1Dy4OAwbosvLnH2EG2gd0Xj3_mpzeOs4g",
   "project-07/cover.jpg": "15zCH97b7d33MoGwwovqrXUDqZeBpmNMN",
-  "project-12/02.jpg": "1Ol9YFQsZSGQrQp1XyEqU6yPnJbi8V0YQ"
+  "project-12/02.jpg": "1Ol9YFQsZSGQrQp1XyEqU6yPnJbi8V0YQ",
+  "project-13/01.jpg": "1UtmiB5uIrc8IXBxjXgH4Uw6PB_RuuqAZ",
+  "project-13/02.jpg": "1IDQnb_7oWHxG7aO0i-aZpAzv9aKhKwdl",
+  "project-13/03.jpg": "1fYp3BvX_7IsGocIUlm_peKYsqgZsY34x",
+  "project-13/04.jpg": "19cYxbF1cil4wHfhn4fvHmjySyBpZsKAc",
+  "project-13/05.jpg": "1NOYhY9cM-DqO6sNPVKiwsRkqftOmJu77",
+  "project-13/cover.jpg": "1QnGUbCBxblg9yI9yY4J140IzRuIY04ri",
+  "project-14/01.jpg": "1yN6aQnjLqXXjHRBBCX8I5qhhdB-oDAnC",
+  "project-14/02.jpg": "1RUSsUa-z8MpAziULf2yW_wFijwg9L2TI",
+  "project-14/03.jpg": "1_2cURpaHmsp61j3sp2XjpHtymvUEkHgC",
+  "project-14/04.jpg": "1-rHkM4nhwlRxX1q17nDc9rNtg1CZrVVo",
+  "project-14/cover.jpg": "1adviFadJR_fVtoHdrVwy011Fi_W5EIom"
 }
